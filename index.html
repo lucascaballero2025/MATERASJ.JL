@@ -64,6 +64,22 @@ legend{font-weight:700;margin-bottom:9px}
 .buy svg{width:24px;height:24px}
 .note{font-size:.85rem;color:#cdbd9c;text-align:center}
 
+.photo{position:absolute;inset:0;touch-action:pan-y;user-select:none}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:56px 24px 78px;transition:opacity .15s;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
+.photo>img.crop{transform:scale(1.12);filter:none;padding:44px 24px 70px}
+.photo>img.fade{opacity:0}
+.cap{position:absolute;left:0;right:0;bottom:58px;text-align:center;font-weight:700;text-shadow:0 1px 6px #000}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.nav.prev{left:12px}.nav.next{right:12px}
+.thumbs{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:8px;justify-content:center}
+.thumbs button{width:44px;height:44px;border-radius:10px;border:2px solid transparent;background:rgba(0,0,0,.3);padding:2px;cursor:pointer}
+.thumbs button.on{border-color:var(--cobre)}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.mode{position:absolute;top:14px;left:14px;display:flex;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:3px;z-index:2}
+.mode button{border:0;background:none;color:var(--arena);font:600 .85rem "Nunito Sans";padding:6px 14px;border-radius:99px;cursor:pointer}
+.mode button.on{background:var(--cobre);color:#2b1a10}
+.spin{z-index:2}
+.hint{z-index:1}
 /* info */
 section.s{padding:30px 0 50px}
 section.s>.wrap>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
@@ -75,11 +91,6 @@ section.s>.wrap>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
 .fact p{font-size:.95rem;color:#dccfb1}
 .band{background:var(--arena);color:var(--nogal);border-radius:22px;padding:22px 26px;margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between}
 .band b{font-family:Fraunces,serif;font-size:1.3rem}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.gal figure{border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#a7794c,#6b4527);aspect-ratio:3/4;position:relative}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal figure.png img{object-fit:contain;padding:10px}
-.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(20,12,7,.7);padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:700}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .vids figure{position:relative;border-radius:18px;overflow:hidden;background:#150d07;aspect-ratio:9/16;max-height:560px}
 .vids video{width:100%;height:100%;object-fit:cover;display:block}
@@ -107,9 +118,17 @@ footer{padding:34px 20px 90px;text-align:center;color:#bba98a;font-size:.9rem;bo
 
   <div class="conf" id="comprar">
     <div class="stage">
+      <div class="mode"><button type="button" data-m="photo" class="on">Fotos</button><button type="button" data-m="3d">Modelo 3D</button></div>
+      <div class="photo" id="photo">
+        <img id="ph" src="img/nogal-cerrada.png" alt="Matera">
+        <div class="cap" id="cap"></div>
+        <button class="nav prev" id="prev" type="button" aria-label="Foto anterior">&#8249;</button>
+        <button class="nav next" id="next" type="button" aria-label="Foto siguiente">&#8250;</button>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
       <canvas id="cv" aria-label="Matera en 3D. Arrastrá para girarla"></canvas>
       <button class="spin" id="spinBtn" type="button">Giro automático: sí</button>
-      <div class="hint">Arrastrá para girarla con el dedo o el mouse</div>
+      <div class="hint" id="hint"></div>
     </div>
 
     <div class="panel">
@@ -145,7 +164,7 @@ footer{padding:34px 20px 90px;text-align:center;color:#bba98a;font-size:.9rem;bo
         <input type="text" id="nombre" maxlength="16" placeholder="Escribí el nombre" style="margin-top:9px;display:none">
       </fieldset>
 
-      <label class="chk"><input type="checkbox" id="acc" checked> Ver con termo, mate y celular</label>
+      <label class="chk" id="accL"><input type="checkbox" id="acc" checked> Ver con termo, mate y celular</label>
 
       <a class="buy" id="buy" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-2 .9-2.200.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.600-.1 1.200z"/></svg>
@@ -175,20 +194,6 @@ footer{padding:34px 20px 90px;text-align:center;color:#bba98a;font-size:.9rem;bo
 
 <section class="s">
   <div class="wrap">
-    <h2>Así quedan</h2>
-    <p class="lead">Fotos reales de nuestras materas.</p>
-    <div class="gal">
-      <figure class="png"><img src="img/nogal-cerrada.png" alt="Matera nogal con tapa" loading="lazy"><figcaption>Nogal</figcaption></figure>
-      <figure class="png"><img src="img/nogal-termo.png" alt="Matera nogal con termo y celular" loading="lazy"><figcaption>Con termo y celular</figcaption></figure>
-      <figure class="png"><img src="img/nogal-sin-tapa.png" alt="Matera nogal con tapa removible" loading="lazy"><figcaption>Tapa removible</figcaption></figure>
-      <figure><img src="img/cedro.jpg" alt="Matera color cedro" loading="lazy"><figcaption>Cedro</figcaption></figure>
-      <figure><img src="img/teca.jpg" alt="Matera color teca" loading="lazy"><figcaption>Teca</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="s">
-  <div class="wrap">
     <h2>Videos</h2>
     <p class="lead">Mirá las materas en uso.</p>
     <div class="vids">
@@ -207,7 +212,7 @@ footer{padding:34px 20px 90px;text-align:center;color:#bba98a;font-size:.9rem;bo
 const WA = "59899968118";
 const COL = {nogal:{rgb:[92,58,34],n:"Nogal"}, cedro:{rgb:[181,84,42],n:"Cedro"}, teca:{rgb:[192,128,58],n:"Teca"}};
 const $ = s => document.querySelector(s);
-const st = {color:"nogal", tapa:true, pers:"none", nombre:"", acc:true, auto:true};
+const st = {color:"nogal", tapa:true, pers:"none", nombre:"", acc:true, auto:true, mode:"photo"};
 
 /* ---------- 3D ---------- */
 const cv = $("#cv"), stage = $(".stage");
@@ -341,8 +346,9 @@ cv.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;cv.setPointerCap
 cv.addEventListener("pointermove",e=>{if(!drag)return;pivot.rotation.y += (e.clientX-lastX)*.012;lastX=e.clientX;idle=0});
 ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{drag=false;idle=0}));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(reduce){ st.auto=false; $("#spinBtn").textContent="Giro automático: no"; }
-$("#spinBtn").onclick = ()=>{st.auto=!st.auto;$("#spinBtn").textContent="Giro automático: "+(st.auto?"sí":"no")};
+if(reduce) st.auto=false;
+function lab(){ $("#spinBtn").textContent=(st.mode==="3d"?"Giro automático: ":"Pasar fotos solas: ")+(st.auto?"sí":"no"); }
+$("#spinBtn").onclick = ()=>{st.auto=!st.auto;lab()};
 
 function resize(){
   const w = stage.clientWidth, h = stage.clientHeight;
@@ -354,7 +360,7 @@ let last = performance.now();
 (function loop(now){
   const dt = Math.min((now-last)/1000,.05); last = now;
   if(!drag){ idle += dt; if(st.auto && idle>1.5) pivot.rotation.y += dt*.6; }
-  renderer.render(scene,cam); requestAnimationFrame(loop);
+  if(st.mode==="3d") renderer.render(scene,cam); requestAnimationFrame(loop);
 })(last);
 
 /* ---------- controles y WhatsApp ---------- */
@@ -363,13 +369,46 @@ function msg(){
   return `Hola! Quiero comprar una matera:\n• Color: ${COL[st.color].n}\n• Modelo: ${st.tapa?"Con tapita para la yerba":"Sin tapa"}\n• Personalización: ${p}\n• Precio: $520\n¿Está disponible?`;
 }
 function link(){ const u = `https://wa.me/${WA}?text=${encodeURIComponent(msg())}`; $("#buy").href = u; $("#fab").href = u; }
-document.querySelectorAll('input[name=color]').forEach(i=>i.onchange=()=>{st.color=i.value;apply();link()});
-document.querySelectorAll('input[name=tapa]').forEach(i=>i.onchange=()=>{st.tapa=i.value==="1";apply();link()});
+document.querySelectorAll('input[name=color]').forEach(i=>i.onchange=()=>{st.color=i.value;apply();link();photoSet(0)});
+document.querySelectorAll('input[name=tapa]').forEach(i=>i.onchange=()=>{st.tapa=i.value==="1";apply();link();if(st.color==="nogal")photoSet(st.tapa?0:2)});
 $("#pers").onchange = e=>{st.pers=e.target.value;$("#nombre").style.display=st.pers==="nombre"?"block":"none";apply();link()};
 $("#nombre").oninput = e=>{st.nombre=e.target.value;apply();link()};
 $("#acc").onchange = e=>{st.acc=e.target.checked;apply()};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{apply();link()});
 apply(); link();
+
+/* visor de fotos reales */
+const PH = {
+  nogal:[["img/nogal-cerrada.png","Nogal con tapa"],["img/nogal-termo.png","Con termo y celular"],["img/nogal-sin-tapa.png","Tapa removible"]],
+  cedro:[["img/cedro.jpg","Cedro"]],
+  teca:[["img/teca.jpg","Teca"]]
+};
+let pi = 0, lastT = 0, sx = null;
+function photoSet(i){
+  const L = PH[st.color]; pi = (i+L.length)%L.length; lastT = Date.now();
+  const im = $("#ph"); im.classList.add("fade");
+  setTimeout(()=>{ im.src=L[pi][0]; im.alt=L[pi][1]; im.classList.toggle("crop",L[pi][0].endsWith(".jpg")); $("#cap").textContent=L[pi][1]; im.classList.remove("fade"); },150);
+  $("#thumbs").innerHTML = L.length>1 ? L.map((p,k)=>`<button type="button" class="${k===pi?"on":""}" data-k="${k}" aria-label="${p[1]}"><img src="${p[0]}" alt=""></button>`).join("") : "";
+  $("#prev").style.display = $("#next").style.display = L.length>1 ? "block" : "none";
+}
+$("#prev").onclick = ()=>photoSet(pi-1);
+$("#next").onclick = ()=>photoSet(pi+1);
+$("#thumbs").onclick = e=>{const b=e.target.closest("button"); if(b) photoSet(+b.dataset.k)};
+$("#photo").addEventListener("pointerdown",e=>sx=e.clientX);
+$("#photo").addEventListener("pointerup",e=>{ if(sx!==null && Math.abs(e.clientX-sx)>40) photoSet(pi+(e.clientX<sx?1:-1)); sx=null; });
+setInterval(()=>{ if(st.mode==="photo" && st.auto && Date.now()-lastT>3500 && PH[st.color].length>1) photoSet(pi+1); },1000);
+
+function setMode(m){
+  st.mode = m;
+  $("#photo").style.display = m==="photo" ? "block" : "none";
+  cv.style.display = m==="3d" ? "block" : "none";
+  $("#accL").style.display = m==="3d" ? "flex" : "none";
+  document.querySelectorAll(".mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  $("#hint").textContent = m==="3d" ? "Arrastrá para girarla con el dedo o el mouse" : "Deslizá o usá las flechas para ver más fotos";
+  lab(); if(m==="3d") resize();
+}
+document.querySelectorAll(".mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+setMode("photo"); photoSet(0);
 
 /* videos que todavía no existen */
 document.querySelectorAll(".vids video").forEach(v=>{
