@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materas personalizadas | Juan Lacaze</title>
+<meta name="description" content="Materas de madera con porta celular y tapita para la yerba. Nogal, cedro o teca. Personalizadas con fotos o nombres. Envíos a todo Uruguay.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nogal:#2b1a10;--nogal2:#3b2415;--bosque:#26402f;--hoja:#9bb575;--arena:#efe3cb;--cobre:#d0743a;--wa:#25d366}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--arena);line-height:1.6;
+background:
+ radial-gradient(900px 500px at 85% 0%,rgba(80,120,70,.35),transparent 70%),
+ radial-gradient(800px 600px at 0% 40%,rgba(38,64,47,.55),transparent 70%),
+ repeating-linear-gradient(92deg,rgba(255,200,140,.025) 0 2px,transparent 2px 9px),
+ var(--nogal)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;max-width:1100px;margin:0 auto}
+header img{width:54px;height:54px;border-radius:50%}
+header span{font-family:Fraunces,serif;font-weight:600;font-size:1.1rem}
+header a.hw{margin-left:auto;background:var(--wa);color:#06361a;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:99px;font-size:.92rem}
+.hero{padding:34px 0 10px;text-align:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:600px;margin:14px auto 0;color:#d9c9a8;font-size:1.1rem}
+
+/* visor */
+.conf{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin:26px 0 50px;align-items:stretch}
+.stage{position:relative;min-height:520px;border-radius:26px;overflow:hidden;
+ background:radial-gradient(circle at 50% 38%,#6d8a52 0%,#3d5a3c 38%,#1f3426 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px #000}
+.stage:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(60px 120px at 12% 18%,rgba(155,181,117,.28),transparent 70%),
+ radial-gradient(80px 140px at 88% 30%,rgba(155,181,117,.22),transparent 70%),
+ radial-gradient(70px 110px at 20% 85%,rgba(155,181,117,.2),transparent 70%);pointer-events:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#cv:active{cursor:grabbing}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:.85rem;color:#e8dcc0;opacity:.85;pointer-events:none}
+.spin{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.35);color:var(--arena);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.panel{background:rgba(20,12,7,.55);border:1px solid rgba(239,227,203,.14);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:20px;backdrop-filter:blur(6px)}
+.panel h2{font-size:1.7rem}
+.price{font-family:Fraunces,serif;font-size:2.6rem;font-weight:800;color:var(--cobre)}
+.price small{font:600 .9rem "Nunito Sans";color:#cdbd9c;margin-left:8px}
+fieldset{border:0;padding:0}
+legend{font-weight:700;margin-bottom:9px}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.opt{flex:1;min-width:88px;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;border:1.5px solid rgba(239,227,203,.25);border-radius:14px;font-weight:600;text-align:center;transition:.15s}
+.opt input:checked+span{border-color:var(--cobre);background:rgba(208,116,58,.18)}
+.opt input:focus-visible+span{outline:3px solid var(--hoja)}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.panel input[type=text],.panel select{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid rgba(239,227,203,.25);background:rgba(0,0,0,.3);color:var(--arena);font:inherit}
+.chk{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}
+.chk input{width:18px;height:18px;accent-color:var(--cobre)}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#06361a;font-weight:800;font-size:1.1rem;text-decoration:none;padding:16px;border-radius:16px;margin-top:auto;transition:transform .15s}
+.buy:hover{transform:translateY(-2px)}
+.buy svg{width:24px;height:24px}
+.note{font-size:.85rem;color:#cdbd9c;text-align:center}
+
+/* info */
+section.s{padding:30px 0 50px}
+section.s>.wrap>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+.lead{max-width:640px;color:#d9c9a8;margin-bottom:26px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.fact{padding:20px;border-radius:18px;background:rgba(239,227,203,.07);border-left:4px solid var(--hoja)}
+.fact:nth-child(even){border-left-color:var(--cobre)}
+.fact h3{font-size:1.15rem;margin-bottom:6px}
+.fact p{font-size:.95rem;color:#dccfb1}
+.band{background:var(--arena);color:var(--nogal);border-radius:22px;padding:22px 26px;margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between}
+.band b{font-family:Fraunces,serif;font-size:1.3rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.gal figure{border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#a7794c,#6b4527);aspect-ratio:3/4;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figure.png img{object-fit:contain;padding:10px}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(20,12,7,.7);padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:700}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.vids figure{position:relative;border-radius:18px;overflow:hidden;background:#150d07;aspect-ratio:9/16;max-height:560px}
+.vids video{width:100%;height:100%;object-fit:cover;display:block}
+.vids figure.empty video{display:none}
+.vids figure.empty:after{content:"Video próximamente";position:absolute;inset:0;display:grid;place-items:center;color:#a99877;font-weight:600}
+footer{padding:34px 20px 90px;text-align:center;color:#bba98a;font-size:.9rem;border-top:1px solid rgba(239,227,203,.12)}
+.fab{position:fixed;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:9}
+.fab svg{width:30px;height:30px;fill:#fff}
+@media(max-width:860px){.conf{grid-template-columns:1fr}.stage{min-height:420px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.buy{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo.png" alt="Logo Materas Juan Lacaze">
+  <span>Materas Juan Lacaze</span>
+  <a class="hw" href="#comprar">Comprar</a>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Materas personalizadas</h1>
+    <p>Hechas a mano en madera, con porta celular y lugar para la yerba. Con tu nombre o tu foto, o sin personalizar: el precio es el mismo.</p>
+  </div>
+
+  <div class="conf" id="comprar">
+    <div class="stage">
+      <canvas id="cv" aria-label="Matera en 3D. Arrastrá para girarla"></canvas>
+      <button class="spin" id="spinBtn" type="button">Giro automático: sí</button>
+      <div class="hint">Arrastrá para girarla con el dedo o el mouse</div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <h2>Armá tu matera</h2>
+        <div class="price">$520<small>cualquier modelo</small></div>
+      </div>
+
+      <fieldset>
+        <legend>Color</legend>
+        <div class="row" id="colors">
+          <label class="opt"><input type="radio" name="color" value="nogal" checked><span><i class="dot" style="background:#5a3a22"></i>Nogal</span></label>
+          <label class="opt"><input type="radio" name="color" value="cedro"><span><i class="dot" style="background:#b5532a"></i>Cedro</span></label>
+          <label class="opt"><input type="radio" name="color" value="teca"><span><i class="dot" style="background:#c0803a"></i>Teca</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Modelo</legend>
+        <div class="row">
+          <label class="opt"><input type="radio" name="tapa" value="1" checked><span>Con tapita para la yerba</span></label>
+          <label class="opt"><input type="radio" name="tapa" value="0"><span>Sin tapa</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Personalización</legend>
+        <select id="pers">
+          <option value="none">Sin personalizar</option>
+          <option value="nombre">Con nombre</option>
+          <option value="foto">Con foto</option>
+        </select>
+        <input type="text" id="nombre" maxlength="16" placeholder="Escribí el nombre" style="margin-top:9px;display:none">
+      </fieldset>
+
+      <label class="chk"><input type="checkbox" id="acc" checked> Ver con termo, mate y celular</label>
+
+      <a class="buy" id="buy" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-2 .9-2.200.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.600-.1 1.200z"/></svg>
+        Comprar por WhatsApp
+      </a>
+      <p class="note">Te escribimos por WhatsApp para coordinar pago y envío.</p>
+    </div>
+  </div>
+</div>
+
+<section class="s">
+  <div class="wrap">
+    <h2>Lo que tenés que saber</h2>
+    <p class="lead">Materas realizadas en madera con porta celular y tapita para la yerba, en color nogal, cedro o teca. Con protección antihumedad.</p>
+    <div class="facts">
+      <div class="fact"><h3>Medidas</h3><p>27 cm de largo por 12,5 cm de ancho.</p></div>
+      <div class="fact"><h3>Protección antihumedad</h3><p>Terminación que cuida la madera del agua y de la humedad del mate.</p></div>
+      <div class="fact"><h3>Personalización</h3><p>Fotos o nombres, hechos con stickers adhesivos sobre papel fotográfico adhesivo.</p></div>
+      <div class="fact"><h3>Variantes</h3><p>Con tapita para la yerba o sin tapa. Nogal, cedro y teca. Mismo precio: $520.</p></div>
+    </div>
+    <div class="band">
+      <div><b>Disponible 3 días después de tu compra</b></div>
+      <div>Envíos a todo el país por UES, DAC y TURIL. Cualquier consulta, a las órdenes.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <h2>Así quedan</h2>
+    <p class="lead">Fotos reales de nuestras materas.</p>
+    <div class="gal">
+      <figure class="png"><img src="img/nogal-cerrada.png" alt="Matera nogal con tapa" loading="lazy"><figcaption>Nogal</figcaption></figure>
+      <figure class="png"><img src="img/nogal-termo.png" alt="Matera nogal con termo y celular" loading="lazy"><figcaption>Con termo y celular</figcaption></figure>
+      <figure class="png"><img src="img/nogal-sin-tapa.png" alt="Matera nogal con tapa removible" loading="lazy"><figcaption>Tapa removible</figcaption></figure>
+      <figure><img src="img/cedro.jpg" alt="Matera color cedro" loading="lazy"><figcaption>Cedro</figcaption></figure>
+      <figure><img src="img/teca.jpg" alt="Matera color teca" loading="lazy"><figcaption>Teca</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <h2>Videos</h2>
+    <p class="lead">Mirá las materas en uso.</p>
+    <div class="vids">
+      <figure><video controls playsinline preload="metadata"><source src="videos/video1.mp4" type="video/mp4"></video></figure>
+      <figure><video controls playsinline preload="metadata"><source src="videos/video2.mp4" type="video/mp4"></video></figure>
+      <figure><video controls playsinline preload="metadata"><source src="videos/video3.mp4" type="video/mp4"></video></figure>
+    </div>
+  </div>
+</section>
+
+<footer>Materas Juan Lacaze · Uruguay · WhatsApp +598 99 968 118</footer>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.200 14.100c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-2 .9-2.200.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.3.500-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.600-.1 1.200z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const WA = "59899968118";
+const COL = {nogal:{rgb:[92,58,34],n:"Nogal"}, cedro:{rgb:[181,84,42],n:"Cedro"}, teca:{rgb:[192,128,58],n:"Teca"}};
+const $ = s => document.querySelector(s);
+const st = {color:"nogal", tapa:true, pers:"none", nombre:"", acc:true, auto:true};
+
+/* ---------- 3D ---------- */
+const cv = $("#cv"), stage = $(".stage");
+const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32,1,1,300);
+cam.position.set(0,20,70); cam.lookAt(0,10.5,0);
+scene.add(new THREE.HemisphereLight(0xfff4dc,0x2a3b22,.95));
+const sun = new THREE.DirectionalLight(0xffffff,.9);
+sun.position.set(25,45,30); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30});
+scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200,200), new THREE.ShadowMaterial({opacity:.38}));
+floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+
+const pivot = new THREE.Group(); scene.add(pivot);
+const M = new THREE.Group(); pivot.add(M);
+const wood = new THREE.MeshStandardMaterial({roughness:.5});
+
+function grain(rgb){
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const x = c.getContext("2d");
+  x.fillStyle = `rgb(${rgb})`; x.fillRect(0,0,256,256);
+  for(let i=0;i<300;i++){
+    const y = Math.random()*256, l = Math.random()*.5-.25;
+    x.strokeStyle = l>0 ? `rgba(255,230,190,${l*.4})` : `rgba(25,10,0,${-l*1.1})`;
+    x.lineWidth = Math.random()*2+.3;
+    x.beginPath(); x.moveTo(0,y);
+    x.bezierCurveTo(80,y+Math.random()*6-3,170,y+Math.random()*6-3,256,y+Math.random()*4-2); x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4; return t;
+}
+function setColor(k){
+  if(wood.map) wood.map.dispose();
+  wood.map = grain(COL[k].rgb); wood.needsUpdate = true;
+}
+function mesh(geo,mat,x,y,z,parent){
+  const m = new THREE.Mesh(geo,mat); m.position.set(x,y,z);
+  m.castShadow = m.receiveShadow = true; (parent||M).add(m); return m;
+}
+const box = (w,h,d,x,y,z,p,mat) => mesh(new THREE.BoxGeometry(w,h,d), mat||wood, x,y,z,p);
+function extrude(shape,depth){
+  const g = new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:14});
+  const uv = g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*.05,uv.getY(i)*.05);
+  return g;
+}
+
+/* base y paredes (medidas reales: 27 x 12,5 cm) */
+box(27,.8,12.5,0,.4,0);
+const prof = new THREE.Shape();
+prof.moveTo(0,0); prof.lineTo(26,0); prof.lineTo(26,11); prof.lineTo(23.6,11);
+prof.quadraticCurveTo(22.4,7.5,21.2,11); prof.lineTo(12,11); prof.lineTo(12,7); prof.lineTo(0,7); prof.lineTo(0,0);
+const wg = extrude(prof,.6);
+mesh(wg,wood,-13,.8,-5.75); mesh(wg,wood,-13,.8,5.15);
+box(.6,7,10.3,-12.7,4.3,0);     // pared del extremo del celular
+box(.5,5.5,10.3,-9.2,3.55,0);   // divisor del celular
+
+/* panel trasero con agujero de trébol */
+const W = 10.3, H = 22, r = 1.3, ps = new THREE.Shape();
+ps.moveTo(-W/2,0); ps.lineTo(W/2,0); ps.lineTo(W/2,H-r); ps.quadraticCurveTo(W/2,H,W/2-r,H);
+ps.lineTo(-W/2+r,H); ps.quadraticCurveTo(-W/2,H,-W/2,H-r); ps.lineTo(-W/2,0);
+const hole = new THREE.Path();
+for(let i=0;i<=72;i++){
+  const t = i/72*Math.PI*2, rr = 2.7*(1+.3*Math.cos(3*(t-Math.PI/2)));
+  const px = Math.cos(t)*rr, py = 15.3+Math.sin(t)*rr;
+  i? hole.lineTo(px,py) : hole.moveTo(px,py);
+}
+ps.holes.push(hole);
+const panel = mesh(extrude(ps,.6),wood,-2,.8,0); panel.rotation.y = Math.PI/2;
+
+/* tapa con ranura para la bombilla */
+const lid = new THREE.Group(); M.add(lid);
+box(6.6,.6,4.75,-5.6,7.5,-2.95,lid); box(6.6,.6,4.75,-5.6,7.5,2.95,lid);
+
+/* accesorios */
+const acc = new THREE.Group(); M.add(acc);
+const green = new THREE.MeshStandardMaterial({color:0x2f5d4a,roughness:.35,metalness:.4});
+const steel = new THREE.MeshStandardMaterial({color:0xcfd3d6,roughness:.25,metalness:.9});
+const dark  = new THREE.MeshStandardMaterial({color:0x15181b,roughness:.3,metalness:.2});
+mesh(new THREE.CylinderGeometry(3.7,3.7,26,40),green,6.2,13.8,0,acc);
+mesh(new THREE.CylinderGeometry(3.2,3.4,3,40),new THREE.MeshStandardMaterial({color:0x234a3a,roughness:.4}),6.2,28.3,0,acc);
+mesh(new THREE.CylinderGeometry(.5,.5,.7,10),steel,6.2,30,0,acc);
+box(.9,13,6.2,-11,7.3,0,acc,dark);
+const mate = new THREE.Group(); acc.add(mate);
+mesh(new THREE.CylinderGeometry(3,2.4,6,32),new THREE.MeshStandardMaterial({color:0x8a5a2b,roughness:.6}),-5.6,3.8,0,mate);
+mesh(new THREE.CylinderGeometry(2.6,2.6,.3,32),new THREE.MeshStandardMaterial({color:0x6f8d34,roughness:.9}),-5.6,6.8,0,mate);
+const bomb = mesh(new THREE.CylinderGeometry(.22,.22,14,8),steel,-5.2,12.5,0,acc);
+bomb.rotation.z = -.12;
+
+/* sticker de personalización (se ve en vivo) */
+const stc = document.createElement("canvas"); stc.width = 512; stc.height = 256;
+const stTex = new THREE.CanvasTexture(stc);
+const stMat = new THREE.MeshBasicMaterial({map:stTex,transparent:true});
+const stk = [0,1].map(i=>{
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(9,4.5),stMat);
+  p.position.set(5.6*(i?-1:1)*0+4.5,4.6,i?-5.78:5.78); if(i) p.rotation.y = Math.PI; p.position.x = i?-4.5:4.5;
+  M.add(p); return p;
+});
+function drawSticker(){
+  const x = stc.getContext("2d"); x.clearRect(0,0,512,256);
+  if(st.pers==="none") { stk.forEach(s=>s.visible=false); stTex.needsUpdate=true; return; }
+  stk.forEach(s=>s.visible=true);
+  x.fillStyle = "#fffdf6"; x.beginPath(); x.roundRect(6,6,500,244,34); x.fill();
+  x.fillStyle = "#2b1a10"; x.textAlign = "center"; x.textBaseline = "middle";
+  if(st.pers==="nombre"){
+    const t = st.nombre.trim() || "Tu nombre";
+    let fs = 110; x.font = `800 ${fs}px Fraunces, Georgia, serif`;
+    while(x.measureText(t).width>440 && fs>30){ fs-=6; x.font = `800 ${fs}px Fraunces, Georgia, serif`; }
+    x.fillText(t,256,132);
+  } else {
+    x.strokeStyle = "#2b1a10"; x.lineWidth = 8; x.strokeRect(150,60,212,136);
+    x.font = "700 40px Nunito Sans, sans-serif"; x.fillText("Tu foto",256,128);
+  }
+  stTex.needsUpdate = true;
+}
+
+/* estado -> escena */
+function apply(){
+  setColor(st.color); lid.visible = st.tapa;
+  acc.visible = st.acc; mate.visible = !st.tapa; bomb.visible = st.acc;
+  drawSticker();
+}
+
+/* rotación: arrastrar + giro automático */
+let drag = false, lastX = 0, idle = 0;
+pivot.rotation.y = -.7;
+cv.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;pivot.rotation.y += (e.clientX-lastX)*.012;lastX=e.clientX;idle=0});
+["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{drag=false;idle=0}));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce){ st.auto=false; $("#spinBtn").textContent="Giro automático: no"; }
+$("#spinBtn").onclick = ()=>{st.auto=!st.auto;$("#spinBtn").textContent="Giro automático: "+(st.auto?"sí":"no")};
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w,h,false); cam.aspect = w/h;
+  cam.position.z = w/h<.9 ? 92 : 70; cam.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage); resize();
+let last = performance.now();
+(function loop(now){
+  const dt = Math.min((now-last)/1000,.05); last = now;
+  if(!drag){ idle += dt; if(st.auto && idle>1.5) pivot.rotation.y += dt*.6; }
+  renderer.render(scene,cam); requestAnimationFrame(loop);
+})(last);
+
+/* ---------- controles y WhatsApp ---------- */
+function msg(){
+  const p = st.pers==="none" ? "Sin personalizar" : st.pers==="nombre" ? `Con nombre: "${st.nombre.trim()||"(te lo paso por acá)"}"` : "Con foto (te la envío por acá)";
+  return `Hola! Quiero comprar una matera:\n• Color: ${COL[st.color].n}\n• Modelo: ${st.tapa?"Con tapita para la yerba":"Sin tapa"}\n• Personalización: ${p}\n• Precio: $520\n¿Está disponible?`;
+}
+function link(){ const u = `https://wa.me/${WA}?text=${encodeURIComponent(msg())}`; $("#buy").href = u; $("#fab").href = u; }
+document.querySelectorAll('input[name=color]').forEach(i=>i.onchange=()=>{st.color=i.value;apply();link()});
+document.querySelectorAll('input[name=tapa]').forEach(i=>i.onchange=()=>{st.tapa=i.value==="1";apply();link()});
+$("#pers").onchange = e=>{st.pers=e.target.value;$("#nombre").style.display=st.pers==="nombre"?"block":"none";apply();link()};
+$("#nombre").oninput = e=>{st.nombre=e.target.value;apply();link()};
+$("#acc").onchange = e=>{st.acc=e.target.checked;apply()};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{apply();link()});
+apply(); link();
+
+/* videos que todavía no existen */
+document.querySelectorAll(".vids video").forEach(v=>{
+  v.querySelector("source").addEventListener("error",()=>v.parentElement.classList.add("empty"));
+});
+</script>
+</body>
+</html>
